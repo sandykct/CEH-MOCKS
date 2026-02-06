@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEHv13 Module 01: Mega Exam (150 Mins)</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header { position: sticky; top: 0; background: #ffffff; padding: 15px 20px; border-bottom: 4px solid #dc3545; z-index: 1000; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-radius: 0 0 8px 8px; }
+        .title { font-size: 1.5em; font-weight: 700; color: #2c3e50; }
+        .timer-box { font-size: 1.4em; font-weight: bold; color: #dc3545; background: #ffe6e6; padding: 5px 15px; border-radius: 5px; font-family: monospace; }
+        .quiz-container { background: #fff; padding: 40px; border-radius: 10px; margin-top: 25px; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+        .question { margin-bottom: 40px; border-bottom: 1px solid #e9ecef; padding-bottom: 25px; }
+        .question h3 { font-size: 1.1em; margin-bottom: 15px; color: #343a40; }
+        .options label { display: block; margin-bottom: 8px; cursor: pointer; padding: 10px 15px; background: #f8f9fa; border-radius: 6px; border: 1px solid #dee2e6; transition: all 0.2s; }
+        .options label:hover { background: #e2e6ea; border-color: #adb5bd; }
+        .options input { margin-right: 10px; }
+        .explanation { display: none; margin-top: 15px; padding: 15px; background-color: #e7f1ff; border-left: 5px solid #0d6efd; border-radius: 4px; font-size: 0.9em; }
+        .citation { display: block; margin-top: 5px; font-style: italic; color: #6c757d; font-size: 0.85em; }
+        .btn { display: block; width: 100%; padding: 15px; background: #198754; color: white; border: none; border-radius: 8px; font-size: 1.2em; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        .btn:hover { background: #157347; }
+        .result { display: none; margin-top: 20px; padding: 20px; background: #d1e7dd; border: 1px solid #badbcc; border-radius: 8px; text-align: center; font-size: 1.2em; color: #0f5132; }
+        
+        /* Grading classes */
+        .correct { background-color: #d1e7dd !important; border-color: #198754 !important; }
+        .wrong { background-color: #f8d7da !important; border-color: #dc3545 !important; opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="title">CEHv13 Mod 01 Mega-Quiz</div>
+    <div id="timer" class="timer-box">150:00</div>
+</div>
+
+<div class="quiz-container" id="quiz">
+    <!-- Questions injected here -->
+</div>
+
+<button class="btn" onclick="submitQuiz()">Submit Exam</button>
+<div id="result" class="result"></div>
+
+<script>
+const questions = [
+    // --- INFOSEC ELEMENTS ---
+    { q: "1. A hospital ensures that patient records are only accessible to attending physicians using smart cards. Which security element is this?", a: 2, opts: ["A. Integrity", "B. Availability", "C. Confidentiality", "D. Non-repudiation"], exp: "Confidentiality assures information is accessible only to authorized users." },
+    { q: "2. A developer uses a checksum to verify that a downloaded application has not been modified. This protects:", a: 0, opts: ["A. Integrity", "B. Availability", "C. Authenticity", "D. Authorization"], exp: "Integrity is the trustworthiness of data/resources in prevention of improper changes." },
+    { q: "3. An organization employs a biometric scanner to verify that the person entering the server room is genuinely who they claim to be. This establishes:", a: 1, opts: ["A. Availability", "B. Authenticity", "C. Non-repudiation", "D. Integrity"], exp: "Authenticity refers to the characteristic of ensuring the quality of being genuine (e.g., biometrics)." },
+    { q: "4. A stock exchange must ensure its trading platform is up and running 99.99% of the time to prevent financial loss. This is an example of:", a: 1, opts: ["A. Confidentiality", "B. Availability", "C. Integrity", "D. Non-repudiation"], exp: "Availability is the assurance that systems are accessible when required." },
+    { q: "5. A user sends a digitally signed contract. Later, they try to deny signing it, but the signature proves otherwise. This is:", a: 3, opts: ["A. Authenticity", "B. Authorization", "C. Integrity", "D. Non-Repudiation"], exp: "Non-repudiation guarantees the sender cannot deny having sent the message." },
+
+    // --- ATTACK CLASSIFICATIONS ---
+    { q: "6. An attacker sniffs network traffic to steal passwords but does not alter any data. This is a:", a: 0, opts: ["A. Passive Attack", "B. Active Attack", "C. Insider Attack", "D. Close-in Attack"], exp: "Passive attacks involve intercepting and monitoring without tampering." },
+    { q: "7. An attacker modifies the data stream between a client and server to inject malware. This is a:", a: 1, opts: ["A. Passive Attack", "B. Active Attack", "C. Distribution Attack", "D. Close-in Attack"], exp: "Active attacks tamper with data in transit or disrupt communication." },
+    { q: "8. A janitor uses their physical access key to enter a manager's office after hours and steal files. This is a:", a: 2, opts: ["A. Passive Attack", "B. Distribution Attack", "C. Insider Attack", "D. Active Attack"], exp: "Insider attacks are performed by trusted persons with physical/privileged access." },
+    { q: "9. An attacker intercepts a hardware shipment and installs a backdoor chip before it reaches the target. This is a:", a: 1, opts: ["A. Close-in Attack", "B. Distribution Attack", "C. Insider Attack", "D. Passive Attack"], exp: "Distribution attacks occur when attackers tamper with hardware/software prior to installation." },
+    { q: "10. An attacker sits in the lobby of a company to capture Wi-Fi handshakes. This is a:", a: 3, opts: ["A. Insider Attack", "B. Active Attack", "C. Distribution Attack", "D. Close-in Attack"], exp: "Close-in attacks are performed when the attacker is in close physical proximity." },
+
+    // --- WARFARE ---
+    { q: "11. A nation uses radio jamming to block the enemy's communication signals. This is:", a: 2, opts: ["A. Psychological Warfare", "B. C2 Warfare", "C. Electronic Warfare", "D. Economic Warfare"], exp: "Electronic warfare uses radio-electronic and cryptographic techniques to degrade communication." },
+    { q: "12. An entity spreads fake news on social media to demoralize an opposing nation's population. This is:", a: 1, opts: ["A. Cyber Warfare", "B. Psychological Warfare", "C. Intelligence-based Warfare", "D. Hacker Warfare"], exp: "Psychological warfare uses techniques like propaganda to demoralize the adversary." },
+    { q: "13. Attackers compromise a power grid to shut down a region's electricity. This targets:", a: 0, opts: ["A. Command and Control (C2) Warfare", "B. Economic Warfare", "C. Psychological Warfare", "D. Electronic Warfare"], exp: "C2 warfare refers to the impact an attacker possesses over a compromised system/network." },
+    
+    // --- HACKER CLASSES ---
+    { q: "14. A teenager uses a downloaded script to attack a website for fun, with little understanding of the code. They are a:", a: 1, opts: ["A. Black Hat", "B. Script Kiddie", "C. Gray Hat", "D. Hacktivist"], exp: "Script kiddies are unskilled hackers using pre-made tools." },
+    { q: "15. A professional is hired to test a company's security with full permission and discloses all findings. They are a:", a: 0, opts: ["A. White Hat", "B. Gray Hat", "C. Black Hat", "D. Red Hat"], exp: "White Hats are security analysts/ethical hackers using skills for defensive purposes." },
+    { q: "16. A hacker works during the day as a security consultant but hacks into systems at night without permission to prove their skills. They are a:", a: 2, opts: ["A. White Hat", "B. Black Hat", "C. Gray Hat", "D. Suicide Hacker"], exp: "Gray hats operate between ethical and unethical lines." },
+    { q: "17. A hacker defaces a government site to protest a political decision. They are a:", a: 3, opts: ["A. Script Kiddie", "B. Suicide Hacker", "C. State-Sponsored Hacker", "D. Hacktivist"], exp: "Hacktivists use hacking to promote a political agenda or social cause." },
+    { q: "18. A hacker destroys critical infrastructure, unconcerned with jail time or consequences. They are a:", a: 1, opts: ["A. Cyber Terrorist", "B. Suicide Hacker", "C. Black Hat", "D. Script Kiddie"], exp: "Suicide hackers aim to cause damage and are not worried about facing punishment." },
+    { q: "19. A highly skilled hacker is employed by a government to steal secrets from other nations. They are:", a: 2, opts: ["A. Hacktivist", "B. Industrial Spy", "C. State-Sponsored Hacker", "D. Terrorist"], exp: "State-sponsored hackers are employed by governments for espionage/warfare." },
+    { q: "20. A competitor hires a spy to steal trade secrets (blueprints) from your server. This is a:", a: 0, opts: ["A. Industrial Spy", "B. Script Kiddie", "C. Hacktivist", "D. Suicide Hacker"], exp: "Industrial spies perform corporate espionage to steal competitive data." },
+    { q: "21. A security professional targets black hats with aggressive attacks to destroy their infrastructure. They are a:", a: 3, opts: ["A. White Hat", "B. Gray Hat", "C. Blue Hat", "D. Red Hat"], exp: "Red Hats adopt aggressive tactics to destroy black-hat infrastructure." },
+    { q: "22. A consultant is hired temporarily to bug-test software before launch. They are a:", a: 2, opts: ["A. Red Hat", "B. Green Hat", "C. Blue Hat", "D. White Hat"], exp: "Blue Hats are outside consultants hired to bug-test before software release." },
+    { q: "23. A new learner eager to study hacking and active in forums is a:", a: 1, opts: ["A. Script Kiddie", "B. Green Hat", "C. Gray Hat", "D. Blue Hat"], exp: "Green hats are newcomers eager to learn and improve." },
+
+    // --- ETHICAL HACKING PHASES ---
+    { q: "24. An attacker gathers information about a target using Google and social media without touching the target's servers. This is:", a: 1, opts: ["A. Active Reconnaissance", "B. Passive Reconnaissance", "C. Scanning", "D. Enumeration"], exp: "Passive recon involves gathering info without direct interaction." },
+    { q: "25. An attacker uses Nmap to probe the target network for open ports. This is:", a: 2, opts: ["A. Passive Reconnaissance", "B. Enumeration", "C. Scanning", "D. Gaining Access"], exp: "Scanning involves direct probing to identify active hosts and ports." },
+    { q: "26. An attacker actively queries the system to list usernames and shares. This is:", a: 1, opts: ["A. Scanning", "B. Enumeration", "C. Gaining Access", "D. Reconnaissance"], exp: "Enumeration involves active connections/queries to gather network user lists/shares." },
+    { q: "27. An attacker uses a buffer overflow to get admin privileges. This phase is:", a: 3, opts: ["A. Scanning", "B. Reconnaissance", "C. Maintaining Access", "D. Gaining Access"], exp: "Gaining Access is where the actual hacking/exploitation occurs." },
+    { q: "28. An attacker installs a rootkit to return later. This phase is:", a: 0, opts: ["A. Maintaining Access", "B. Gaining Access", "C. Clearing Tracks", "D. Scanning"], exp: "Maintaining access ensures continued ownership (persistence)." },
+    { q: "29. An attacker deletes system logs to hide their activity. This phase is:", a: 2, opts: ["A. Maintaining Access", "B. Reconnaissance", "C. Clearing Tracks", "D. Scanning"], exp: "Clearing tracks involves erasing evidence of compromise." },
+
+    // --- KILL CHAIN ---
+    { q: "30. In the Cyber Kill Chain, creating a malicious PDF payload happens in:", a: 1, opts: ["A. Reconnaissance", "B. Weaponization", "C. Delivery", "D. Exploitation"], exp: "Weaponization couples a payload with an exploit." },
+    { q: "31. Sending a phishing email with the malicious PDF to the victim is:", a: 2, opts: ["A. Weaponization", "B. Exploitation", "C. Delivery", "D. Installation"], exp: "Delivery is transmission of the weapon to the target." },
+    { q: "32. The malicious PDF triggers a vulnerability in Adobe Reader. This is:", a: 0, opts: ["A. Exploitation", "B. Installation", "C. C2", "D. Delivery"], exp: "Exploitation triggers the vulnerability." },
+    { q: "33. The malware installs a backdoor for persistent access. This is:", a: 1, opts: ["A. Exploitation", "B. Installation", "C. C2", "D. Actions on Objectives"], exp: "Installation involves installing malware/backdoors." },
+    { q: "34. The malware opens a channel to the attacker's server to receive instructions. This is:", a: 3, opts: ["A. Delivery", "B. Installation", "C. Actions on Objectives", "D. Command and Control (C2)"], exp: "C2 establishes a communication channel." },
+    { q: "35. The attacker finally steals the database data. This is:", a: 2, opts: ["A. C2", "B. Installation", "C. Actions on Objectives", "D. Exploitation"], exp: "Actions on Objectives is the final goal (theft, encryption, etc.)." },
+
+    // --- DIAMOND MODEL ---
+    { q: "36. In the Diamond Model, the 'Adversary' refers to:", a: 0, opts: ["A. The attacker", "B. The target", "C. The tools used", "D. The TTPs"], exp: "Adversary is the opponent/hacker." },
+    { q: "37. 'Infrastructure' in the Diamond Model refers to:", a: 2, opts: ["A. The victim's servers", "B. The attacker's skills", "C. Hardware/Software used by attacker to reach victim", "D. The intent"], exp: "Infrastructure is what the adversary uses to connect to the victim." },
+    { q: "38. 'Capability' in the Diamond Model refers to:", a: 1, opts: ["A. The victim's defenses", "B. The tools/techniques (TTPs) of the attacker", "C. The attacker's IP address", "D. The time of attack"], exp: "Capability refers to tools/techniques used by the adversary." },
+    { q: "39. Which is NOT a core feature of the Diamond Model?", a: 3, opts: ["A. Adversary", "B. Victim", "C. Infrastructure", "D. Risk"], exp: "Risk is not a core vertex of the Diamond Model." },
+    { q: "40. Which meta-feature defines the path the attack took?", a: 0, opts: ["A. Direction", "B. Timestamp", "C. Phase", "D. Result"], exp: "Direction refers to the path (e.g., Victim-to-Infrastructure)." },
+
+    // --- THREAT INTELLIGENCE ---
+    { q: "41. Intelligence focused on high-level trends and financial impact for C-level executives is:", a: 0, opts: ["A. Strategic", "B. Tactical", "C. Operational", "D. Technical"], exp: "Strategic TI is for high-level executives and long-term planning." },
+    { q: "42. Intelligence regarding specific TTPs (Tactics, Techniques, Procedures) for security managers is:", a: 1, opts: ["A. Strategic", "B. Tactical", "C. Operational", "D. Technical"], exp: "Tactical TI helps defenders understand TTPs." },
+    { q: "43. Intelligence providing specific IoCs (IPs, hashes) for SOC analysts/firewalls is:", a: 3, opts: ["A. Strategic", "B. Tactical", "C. Operational", "D. Technical"], exp: "Technical TI involves specific indicators like hashes/IPs." },
+    { q: "44. Intelligence about specific incoming attacks and attacker intent for Incident Response is:", a: 2, opts: ["A. Strategic", "B. Tactical", "C. Operational", "D. Technical"], exp: "Operational TI provides context on specific threats/intent." },
+
+    // --- RISK & INCIDENT MANAGEMENT ---
+    { q: "45. Risk is calculated as:", a: 0, opts: ["A. Threat x Vulnerability x Impact", "B. Asset + Threat", "C. Vulnerability / Impact", "D. Threat - Defense"], exp: "Risk = Threat x Vulnerability x Impact (Asset Value)." },
+    { q: "46. Buying cyber insurance is an example of:", a: 1, opts: ["A. Risk Mitigation", "B. Risk Transfer", "C. Risk Acceptance", "D. Risk Avoidance"], exp: "Transferring risk involves shifting the burden (e.g., insurance)." },
+    { q: "47. Applying a patch to fix a vulnerability is:", a: 0, opts: ["A. Risk Mitigation", "B. Risk Transfer", "C. Risk Acceptance", "D. Risk Avoidance"], exp: "Mitigation involves reducing the risk (e.g., patching)." },
+    { q: "48. The first step in Threat Modeling is:", a: 2, opts: ["A. Identify Threats", "B. Decompose Application", "C. Identify Security Objectives", "D. Risk Analysis"], exp: "Step 1 is Identify Security Objectives." },
+    { q: "49. Which IH&R phase involves stopping the spread of malware?", a: 1, opts: ["A. Triage", "B. Containment", "C. Eradication", "D. Recovery"], exp: "Containment prevents the spread of infection." },
+    { q: "50. Which IH&R phase involves removing the root cause/malware?", a: 2, opts: ["A. Containment", "B. Triage", "C. Eradication", "D. Recovery"], exp: "Eradication involves removing the root cause." },
+
+    // --- AI TOOLS ---
+    { q: "51. Which AI tool is a CLI utility for generating shell commands?", a: 0, opts: ["A. ShellGPT", "B. WormGPT", "C. BurpGPT", "D. ChaosGPT"], exp: "ShellGPT is a command-line tool for shell commands/snippets." },
+    { q: "52. Which AI tool is designed to create malware/worms without safety filters?", a: 1, opts: ["A. AutoGPT", "B. WormGPT", "C. PentestGPT", "D. FraudGPT"], exp: "WormGPT is trained to generate malware without ethical restrictions." },
+    { q: "53. Which AI tool integrates with Burp Suite for web vulnerability scanning?", a: 2, opts: ["A. ShellGPT", "B. HackerGPT", "C. BurpGPT", "D. ChaosGPT"], exp: "BurpGPT integrates with Burp Suite." },
+    { q: "54. Which AI tool bypasses content filters to allow unrestricted queries (DAN)?", a: 3, opts: ["A. WormGPT", "B. ChaosGPT", "C. FraudGPT", "D. FreedomGPT"], exp: "FreedomGPT provides unrestricted access/bypasses filters." },
+    { q: "55. Which AI tool is designed to create phishing emails and social engineering content?", a: 2, opts: ["A. ShellGPT", "B. BurpGPT", "C. FraudGPT", "D. PentestGPT"], exp: "FraudGPT is designed for fraudulent activities like phishing." },
+    { q: "56. Which AI tool aims to destroy or cause chaos (simulated)?", a: 0, opts: ["A. ChaosGPT", "B. PoisonGPT", "C. HackerGPT", "D. WormGPT"], exp: "ChaosGPT is designed to understand chaotic/destructive behaviors." },
+    { q: "57. Which AI tool is tailored for identifying API vulnerabilities?", a: 1, opts: ["A. BurpGPT", "B. Hacking APIs GPT", "C. ShellGPT", "D. FraudGPT"], exp: "Hacking APIs GPT focuses on API vulnerabilities." },
+    { q: "58. Which AI tool injects malicious models into trusted systems?", a: 3, opts: ["A. ChaosGPT", "B. WormGPT", "C. BurpGPT", "D. PoisonGPT"], exp: "PoisonGPT introduces malicious models into trusted systems." },
+
+    // --- LAWS & STANDARDS ---
+    { q: "59. Which standard applies to credit card data security?", a: 2, opts: ["A. HIPAA", "B. SOX", "C. PCI DSS", "D. FISMA"], exp: "PCI DSS protects cardholder data." },
+    { q: "60. Which US law protects patient health information?", a: 0, opts: ["A. HIPAA", "B. FISMA", "C. GDPR", "D. DMCA"], exp: "HIPAA protects health information (PHI)." },
+    { q: "61. Which US law regulates corporate financial reporting?", a: 1, opts: ["A. HIPAA", "B. SOX (Sarbanes-Oxley)", "C. FISMA", "D. DMCA"], exp: "SOX protects investors regarding corporate disclosures." },
+    { q: "62. Which law protects EU citizens' personal data?", a: 2, opts: ["A. DMCA", "B. FISMA", "C. GDPR", "D. PCI DSS"], exp: "GDPR protects EU data privacy." },
+    { q: "63. Which US law criminalizes circumvention of DRM/Copyright?", a: 3, opts: ["A. SOX", "B. HIPAA", "C. FISMA", "D. DMCA"], exp: "DMCA criminalizes circumvention of copyright protection." },
+    { q: "64. Which US law mandates security for Federal agencies?", a: 0, opts: ["A. FISMA", "B. GDPR", "C. PCI DSS", "D. SOX"], exp: "FISMA applies to federal operations/assets." },
+    { q: "65. Which ISO standard covers Information Security Management Systems (ISMS)?", a: 1, opts: ["A. ISO 9001", "B. ISO/IEC 27001", "C. ISO/IEC 27701", "D. ISO/IEC 27018"], exp: "ISO/IEC 27001 is the standard for ISMS." },
+    { q: "66. Which ISO standard extends 27001 to Privacy (PIMS)?", a: 2, opts: ["A. ISO 27001", "B. ISO 27002", "C. ISO 27701", "D. ISO 27018"], exp: "ISO/IEC 27701 covers Privacy Information Management (PIMS)." },
+    { q: "67. Which UK law replaced the Data Protection Act 1998?", a: 3, opts: ["A. GDPR", "B. Computer Misuse Act", "C. Cybercrime Act", "D. Data Protection Act 2018"], exp: "DPA 2018 replaced DPA 1998 in the UK." },
+
+    // --- IOCs & ML ---
+    { q: "68. 'Unusual outbound network traffic' is which type of IoC?", a: 1, opts: ["A. Host-based", "B. Network", "C. Email", "D. Behavioral"], exp: "Network IoCs involve traffic/URLs/IPs." },
+    { q: "69. 'A specific file hash' is which type of IoC?", a: 0, opts: ["A. Host-based", "B. Network", "C. Behavioral", "D. Email"], exp: "Host-based IoCs include filenames/hashes found on the system." },
+    { q: "70. ML using 'labeled' training data (e.g., spam vs non-spam) is:", a: 0, opts: ["A. Supervised Learning", "B. Unsupervised Learning", "C. Reinforcement Learning", "D. Clustering"], exp: "Supervised learning uses labeled data." },
+    { q: "71. ML finding anomalies without labels is:", a: 1, opts: ["A. Supervised Learning", "B. Unsupervised Learning", "C. Regression", "D. Classification"], exp: "Unsupervised learning detects patterns/anomalies without labels." },
+
+    // --- ADDITIONAL SCENARIOS ---
+    { q: "72. An organization implements Defense-in-Depth. This means:", a: 2, opts: ["A. Using only a firewall", "B. Using AI only", "C. Using multiple layers of security", "D. Hiring only White Hats"], exp: "Defense-in-Depth uses multiple layers (physical, network, host, etc.)." },
+    { q: "73. What is the main goal of 'Zero Trust'?", a: 3, opts: ["A. Trust everyone inside", "B. No passwords", "C. Only trust admins", "D. Never trust, always verify"], exp: "Zero Trust assumes no user/device is trusted by default." },
+    { q: "74. 'WormGPT' is primarily a risk because:", a: 1, opts: ["A. It is expensive", "B. It removes ethical safety rails", "C. It is slow", "D. It only works on Linux"], exp: "WormGPT removes safety rails to generate malware." },
+    { q: "75. A 'Blue Team' in a wargame represents:", a: 1, opts: ["A. Attackers", "B. Defenders", "C. Referees", "D. Management"], exp: "Blue Teams are defenders." },
+    { q: "76. A 'Red Team' represents:", a: 0, opts: ["A. Attackers", "B. Defenders", "C. Auditors", "D. Users"], exp: "Red Teams mimic attackers." },
+    { q: "77. What is 'OSINT'?", a: 2, opts: ["A. Secret Spying", "B. Internal Logs", "C. Open Source Intelligence", "D. Closed Source Intel"], exp: "OSINT involves gathering publicly available information." },
+    { q: "78. Which Act in Singapore deals with computer misuse?", a: 0, opts: ["A. Computer Misuse Act", "B. GDPR", "C. DMCA", "D. HIPAA"], exp: "Computer Misuse Act (Singapore)." },
+    { q: "79. The 'Right to be Forgotten' is a key feature of:", a: 2, opts: ["A. PCI DSS", "B. HIPAA", "C. GDPR", "D. SOX"], exp: "GDPR includes the right to erasure (be forgotten)." },
+    { q: "80. Which MITRE framework focuses on adversary behavior?", a: 1, opts: ["A. SHIELD", "B. ATT&CK", "C. CVE", "D. CVSS"], exp: "MITRE ATT&CK focuses on adversary tactics and techniques." },
+
+    // --- MORE TOOLS/CONCEPTS ---
+    { q: "81. 'HackerNewsGPT' is used for:", a: 0, opts: ["A. Analyzing cyber news/updates", "B. DDoS attacks", "C. Writing malware", "D. Cracking passwords"], exp: "HackerNewsGPT provides real-time news and security updates." },
+    { q: "82. 'PentestGPT' is designed to:", a: 2, opts: ["A. Secure clouds", "B. Block attacks", "C. Assist penetration testers", "D. Encrypt data"], exp: "PentestGPT assists pentesters in automation." },
+    { q: "83. What is 'BugBountyGPT'?", a: 1, opts: ["A. A malware tool", "B. An AI for bug bounty hunters", "C. A firewall AI", "D. A compliance tool"], exp: "Tailored for bug bounty insights." },
+    { q: "84. Which Phase of Risk Management involves 'Accepting' the risk?", a: 2, opts: ["A. Identification", "B. Assessment", "C. Treatment", "D. Tracking"], exp: "Risk Treatment involves accepting, avoiding, transferring, or mitigating." },
+    { q: "85. In Risk Matrix, 'Impact' is plotted against:", a: 0, opts: ["A. Likelihood", "B. Cost", "C. Time", "D. Asset Value"], exp: "Risk Matrix plots Consequence (Impact) vs Likelihood." },
+    { q: "86. 'Availability' attacks often take the form of:", a: 2, opts: ["A. Phishing", "B. SQL Injection", "C. DDoS", "D. XSS"], exp: "DDoS targets Availability." },
+    { q: "87. 'Confidentiality' attacks often take the form of:", a: 1, opts: ["A. DDoS", "B. Data Theft/Sniffing", "C. File Deletion", "D. Modifying Logs"], exp: "Data theft targets Confidentiality." },
+    { q: "88. 'Integrity' attacks often take the form of:", a: 3, opts: ["A. Sniffing", "B. DDoS", "C. Phishing", "D. Unauthorized Modification"], exp: "Modification targets Integrity." },
+    { q: "89. What is 'Operational' Warfare?", a: 3, opts: ["A. Using guns", "B. Economic bans", "C. Propaganda", "D. Not a standard term in this PDF"], exp: "The PDF lists C2, Intel, Electronic, Psych, Hacker, Economic, Cyber. 'Operational' isn't a warfare class." },
+    { q: "90. 'Logic Bombs' are examples of weapons in which warfare?", a: 0, opts: ["A. Hacker Warfare", "B. Psychological Warfare", "C. Economic Warfare", "D. C2 Warfare"], exp: "Hacker warfare uses viruses, logic bombs, etc." },
+
+    // --- FILLING TO 100+ ---
+    { q: "91. A 'Botnet' is primarily used to compromise:", a: 1, opts: ["A. Confidentiality", "B. Availability", "C. Integrity", "D. Authenticity"], exp: "Botnets are key tools for DDoS (Availability)." },
+    { q: "92. Which hacking phase corresponds to 'Identifying live hosts'?", a: 2, opts: ["A. Recon", "B. Gaining Access", "C. Scanning", "D. Clearing Tracks"], exp: "Scanning identifies live hosts/ports." },
+    { q: "93. Which hacking phase corresponds to 'Whois lookup'?", a: 0, opts: ["A. Reconnaissance", "B. Scanning", "C. Enumeration", "D. Access"], exp: "Whois is passive reconnaissance." },
+    { q: "94. Which hacking phase corresponds to 'Extracting usernames via SNMP'?", a: 1, opts: ["A. Scanning", "B. Enumeration", "C. Recon", "D. Access"], exp: "Enumeration extracts detailed info like usernames." },
+    { q: "95. Which hacking phase corresponds to 'Cracking a password'?", a: 3, opts: ["A. Scanning", "B. Enumeration", "C. Recon", "D. Gaining Access"], exp: "Cracking passwords is part of Gaining Access." },
+    { q: "96. Which hacking phase corresponds to 'Disabling auditing'?", a: 2, opts: ["A. Access", "B. Persistence", "C. Clearing Tracks", "D. Scanning"], exp: "Disabling auditing/logs is Clearing Tracks." },
+    { q: "97. Which hacking phase corresponds to 'Creating a new admin user'?", a: 1, opts: ["A. Gaining Access", "B. Maintaining Access", "C. Recon", "D. Scanning"], exp: "Creating users allows Maintaining Access." },
+    { q: "98. 'Shoulder Surfing' is a form of:", a: 0, opts: ["A. Close-in Attack", "B. Active Attack", "C. Distribution Attack", "D. Electronic Warfare"], exp: "Shoulder surfing requires physical proximity (Close-in)." },
+    { q: "99. 'Pod Slurping' is a form of:", a: 2, opts: ["A. Active Attack", "B. Passive Attack", "C. Insider Attack", "D. Distribution Attack"], exp: "Pod slurping (using USBs to steal data) is often an Insider attack." },
+    { q: "100. 'Man-in-the-Middle' is a form of:", a: 1, opts: ["A. Passive Attack", "B. Active Attack", "C. Insider Attack", "D. Close-in Attack"], exp: "MitM intercepts and modifies/relays data (Active)." },
+    { q: "101. 'H4ckGPT' is an AI tool for:", a: 0, opts: ["A. Ethical hacking assistance", "B. Stopping firewalls", "C. Creating ransomware", "D. Analyzing stocks"], exp: "H4ckGPT is a versatile ethical hacking assistant." },
+    { q: "102. Which ISO standard safeguards PII in public clouds?", a: 3, opts: ["A. 27001", "B. 27002", "C. 27701", "D. 27018"], exp: "ISO 27018 focuses on PII in public clouds." }
+];
+
+let timerInterval;
+let timeRemaining = 150 * 60; // 150 minutes
+
+function initQuiz() {
+    const container = document.getElementById('quiz');
+    questions.forEach((q, idx) => {
+        const div = document.createElement('div');
+        div.className = 'question';
+        div.innerHTML = `
+            <h3>${q.q}</h3>
+            <div class="options">
+                ${q.opts.map((opt, i) => `<label><input type="radio" name="q${idx}" value="${i}"> ${opt}</label>`).join('')}
+            </div>
+            <div id="expl-${idx}" class="explanation">
+                <strong>Correct!</strong> ${q.exp}
+            </div>
+        `;
+        container.appendChild(div);
+    });
+    startTimer();
+}
+
+function startTimer() {
+    const display = document.getElementById('timer');
+    timerInterval = setInterval(() => {
+        let m = Math.floor(timeRemaining / 60);
+        let s = timeRemaining % 60;
+        display.textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
+        if (timeRemaining <= 0) submitQuiz();
+        timeRemaining--;
+    }, 1000);
+}
+
+function submitQuiz() {
+    clearInterval(timerInterval);
+    let score = 0;
+    questions.forEach((q, idx) => {
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        const expl = document.getElementById(`expl-${idx}`);
+        const inputs = document.getElementsByName(`q${idx}`);
+        
+        // Disable inputs
+        inputs.forEach(i => i.disabled = true);
+        
+        // Show explanation
+        expl.style.display = 'block';
+        if (selected && parseInt(selected.value) === q.a) {
+            score++;
+            expl.style.backgroundColor = "#d1e7dd";
+            expl.innerHTML = `<strong>Correct!</strong> ${q.exp}`;
+        } else {
+            expl.style.backgroundColor = "#f8d7da";
+            expl.innerHTML = `<strong>Wrong.</strong> The correct answer was <em>${q.opts[q.a]}</em>. <br>${q.exp}`;
+            // Highlight correct
+            inputs[q.a].parentElement.classList.add('correct');
+            if (selected) selected.parentElement.classList.add('wrong');
+        }
+    });
+    
+    const result = document.getElementById('result');
+    result.style.display = 'block';
+    result.innerHTML = `You scored ${score} out of ${questions.length} (${Math.round(score/questions.length*100)}%)`;
+    window.scrollTo(0,0);
+}
+
+initQuiz();
+</script>
+
+</body>
+</html>
+```
